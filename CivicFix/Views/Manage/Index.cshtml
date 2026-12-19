@@ -1,0 +1,31 @@
+﻿@model IEnumerable<CivicFix.Models.Complaint>
+@{
+    ViewData["Title"] = "Manage Complaints";
+}
+
+<h2>All Complaints</h2>
+
+<div class="mb-3">
+    <a asp-action="Index" class="btn btn-outline-dark btn-sm">All</a>
+    <a asp-action="Index" asp-route-status="Pending" class="btn btn-outline-warning btn-sm">Pending</a>
+    <a asp-action="Index" asp-route-status="Assigned" class="btn btn-outline-primary btn-sm">Assigned</a>
+    <a asp-action="Index" asp-route-status="InProgress" class="btn btn-outline-info btn-sm">In Progress</a>
+    <a asp-action="Index" asp-route-status="Resolved" class="btn btn-outline-success btn-sm">Resolved</a>
+</div>
+
+<div class="table-responsive">
+    <table class="table">
+        <tr><th>ID</th><th>Title</th><th>Category</th><th>Status</th><th>Date</th><th></th></tr>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Id</td>
+                <td>@c.Title</td>
+                <td>@c.Category?.Name</td>
+                <td>@c.Status</td>
+                <td>@c.CreatedAt.ToString("dd MMM yyyy")</td>
+                <td><a asp-action="Update" asp-route-id="@c.Id">Update</a></td>
+            </tr>
+        }
+    </table>
+</div>

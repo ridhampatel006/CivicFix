@@ -31,7 +31,20 @@ public static class SeedData
             if (result.Succeeded)
                 await userManager.AddToRoleAsync(admin, "Admin");
         }
-
+        
+        var officerEmail = "officer@civicfix.com";
+        if (await userManager.FindByEmailAsync(officerEmail) == null)
+        {
+            var officer = new IdentityUser
+            {
+                UserName = officerEmail,
+                Email = officerEmail,
+                EmailConfirmed = true
+            };
+            var res = await userManager.CreateAsync(officer, "Officer@123");
+            if (res.Succeeded)
+                await userManager.AddToRoleAsync(officer, "Officer");
+        }
         if (!await db.Departments.AnyAsync())
         {
             var roads = new Department { Name = "Roads" };

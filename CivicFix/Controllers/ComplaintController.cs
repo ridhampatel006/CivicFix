@@ -76,6 +76,31 @@ public class ComplaintsController : Controller
 
         _context.Complaints.Add(complaint);
         await _context.SaveChangesAsync();
+
+        _context.ComplaintUpdates.Add(new ComplaintUpdate
+        {
+            ComplaintId = complaint.Id,
+            Status = ComplaintStatus.Pending,
+            Remark = "Complaint submitted",
+            UpdatedById = complaint.UserId
+        });
+        await _context.SaveChangesAsync();
+
         return RedirectToAction(nameof(Index));
+    }
+
+    public async Task<IActionResult> Details(int id)
+    {
+        var userId = _userManager.GetUserId(User);
+        var complaint = await _context.Complaints
+            .Include(c => c.Category)
+            .FirstOrDefaultAsync(c => c.Id == id && c.UserId == userId);
+        if (complaint == null) return NotFound();
+
+        ViewBag.Updates = await _context.ComplaintUpdates
+            .Where(u => u.ComplaintId == id)
+            .OrderBy(u => u.UpdatedAt)
+            .ToListAsync();
+        return View(complaint);
     }
 }

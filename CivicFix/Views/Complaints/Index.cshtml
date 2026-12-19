@@ -7,7 +7,7 @@
 <a asp-action="Create" class="btn btn-primary mb-3">New Complaint</a>
 
 <table class="table">
-    <tr><th>ID</th><th>Title</th><th>Category</th><th>Status</th><th>Date</th></tr>
+    <tr><th>ID</th><th>Title</th><th>Category</th><th>Status</th><th>Date</th><th></th></tr>
     @foreach (var c in Model)
     {
         <tr>
@@ -16,6 +16,7 @@
             <td>@c.Category?.Name</td>
             <td>@c.Status</td>
             <td>@c.CreatedAt.ToString("dd MMM yyyy")</td>
+            <td><a asp-action="Details" asp-route-id="@c.Id">View</a></td>
         </tr>
     }
 </table>

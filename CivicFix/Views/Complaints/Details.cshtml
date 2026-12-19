@@ -1,0 +1,28 @@
+﻿@model CivicFix.Models.Complaint
+@{
+    ViewData["Title"] = "Complaint Details";
+    var updates = (List<CivicFix.Models.ComplaintUpdate>)ViewBag.Updates;
+}
+
+<h2>Complaint #@Model.Id</h2>
+<p><b>Title:</b> @Model.Title</p>
+<p><b>Category:</b> @Model.Category?.Name</p>
+<p><b>Status:</b> <span class="badge bg-info">@Model.Status</span></p>
+<p><b>Description:</b> @Model.Description</p>
+
+@if (!string.IsNullOrEmpty(Model.ImagePath))
+{
+    <img src="@Model.ImagePath" class="img-fluid mb-3" style="max-width:300px" />
+}
+
+<h4>Progress</h4>
+<ul class="list-group mb-3">
+    @foreach (var u in updates)
+    {
+        <li class="list-group-item">
+            <b>@u.Status</b> - @u.Remark
+            <br /><small class="text-muted">@u.UpdatedAt.ToString("dd MMM yyyy, hh:mm tt")</small>
+        </li>
+    }
+</ul>
+<a asp-action="Index" class="btn btn-secondary">Back</a>

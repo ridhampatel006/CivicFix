@@ -138,3 +138,133 @@ main form {
     white-space: nowrap;
     line-height: 60px;
 }
+
+.btn-action {
+    border-radius: 20px;
+    padding: .35rem .9rem;
+    font-size: .85rem;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all .2s;
+}
+
+.btn-view {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+    .btn-view:hover {
+        background: #4f46e5;
+        color: #fff;
+    }
+
+.btn-edit {
+    background: #dcfce7;
+    color: #166534;
+}
+
+    .btn-edit:hover {
+        background: #16a34a;
+        color: #fff;
+    }
+
+.btn-map {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+    .btn-map:hover {
+        background: #f59e0b;
+        color: #fff;
+    }
+
+.filter-bar .btn {
+    border-radius: 20px;
+    font-size: .85rem;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+/* Page switch: smooth fade + slide up */
+main[role="main"] {
+    animation: pageIn .45s ease both;
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Navbar links: underline slide animation */
+.app-navbar .nav-link {
+    position: relative;
+    padding: .5rem .9rem;
+    transition: opacity .2s;
+}
+
+    .app-navbar .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 2px;
+        width: 0;
+        height: 2px;
+        background: #fff;
+        border-radius: 2px;
+        transition: width .3s ease, left .3s ease;
+    }
+
+    .app-navbar .nav-link:hover::after,
+    .app-navbar .nav-link.active::after {
+        width: 70%;
+        left: 15%;
+    }
+
+/* Cards and table rows: stagger animation */
+.card, .list-group-item {
+    animation: pageIn .5s ease both;
+}
+
+.table tr {
+    animation: pageIn .4s ease both;
+}
+
+    .table tr:nth-child(2) {
+        animation-delay: .05s;
+    }
+
+    .table tr:nth-child(3) {
+        animation-delay: .10s;
+    }
+
+    .table tr:nth-child(4) {
+        animation-delay: .15s;
+    }
+
+    .table tr:nth-child(5) {
+        animation-delay: .20s;
+    }
+
+/* Respect users who turn off animations */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -3,8 +3,10 @@
     ViewData["Title"] = "My Complaints";
 }
 
-<h2>My Complaints</h2>
-<a asp-action="Create" class="btn btn-primary mb-3">New Complaint</a>
+<div class="page-header">
+    <h2 class="mb-0">My Complaints</h2>
+    <a asp-action="Create" class="btn btn-primary">+ New Complaint</a>
+</div>
 
 <table class="table">
     <tr><th>ID</th><th>Title</th><th>Category</th><th>Status</th><th>Date</th><th></th></tr>
@@ -24,7 +26,7 @@
                       })">@c.Status</span>
             </td>
             <td>@c.CreatedAt.ToString("dd MMM yyyy")</td>
-            <td><a asp-action="Details" asp-route-id="@c.Id">View</a></td>
+            <td><a asp-action="Details" asp-route-id="@c.Id" class="btn-action btn-view">&#128065; View</a></td>
         </tr>
     }
 </table>

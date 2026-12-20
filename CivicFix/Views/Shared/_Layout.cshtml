@@ -12,6 +12,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
+    @{
+        var current = ViewContext.RouteData.Values["controller"]?.ToString();
+    }
     <header>
         <nav class="navbar navbar-expand-sm navbar-dark app-navbar mb-3">
             <div class="container-fluid">
@@ -30,22 +33,25 @@
                             <a class="nav-link text-light" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                         </li>
                       
-                        <li class="nav-item">
-                            <a class="nav-link text-light" asp-controller="Complaints" asp-action="Index">My Complaints</a>
-                        </li>
+                        @if (User.Identity?.IsAuthenticated == true && !User.IsInRole("Admin") && !User.IsInRole("Officer"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(current == "Complaints" ? "active" : "")" asp-controller="Complaints" asp-action="Index">My Complaints</a>
+                            </li>
+                        }
                         @if (User.IsInRole("Admin") || User.IsInRole("Officer"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-light" asp-controller="Manage" asp-action="Index">Manage</a>
+                                <a class="nav-link @(current == "Manage" ? "active" : "")" asp-controller="Manage" asp-action="Index">Manage</a>
                             </li>
                         }
                         @if (User.IsInRole("Admin"))
                         {
                             <li class="nav-item">
-                                <a class="nav-link text-light" asp-controller="Dashboard" asp-action="Index">Dashboard</a>
+                                <a class="nav-link @(current == "Dashboard" ? "active" : "")"asp-controller="Dashboard" asp-action="Index">Dashboard</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link text-light" asp-controller="Users" asp-action="Index">Users</a>
+                                <a class="nav-link @(current == "Users" ? "active" : "")" asp-controller="Users" asp-action="Index">Users</a>
                             </li>
                         }
                     </ul>

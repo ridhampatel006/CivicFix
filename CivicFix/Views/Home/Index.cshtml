@@ -8,12 +8,24 @@
 
     @if (User.Identity?.IsAuthenticated == true)
     {
-        <a asp-controller="Complaints" asp-action="Create" class="btn btn-light btn-lg me-2">Report an Issue</a>
-        <a asp-controller="Complaints" asp-action="Index" class="btn btn-outline-light btn-lg">My Complaints</a>
+        @if (User.IsInRole("Admin"))
+        {
+            <a asp-controller="Dashboard" asp-action="Index" class="btn btn-light btn-lg me-2">Open Dashboard</a>
+            <a asp-controller="Manage" asp-action="Index" class="btn btn-outline-light btn-lg">Manage Complaints</a>
+        }
+        else if (User.IsInRole("Officer"))
+        {
+            <a asp-controller="Manage" asp-action="Index" class="btn btn-light btn-lg">My Assigned Complaints</a>
+        }
+        else
+        {
+            <a asp-controller="Complaints" asp-action="Create" class="btn btn-light btn-lg me-2">Report an Issue</a>
+            <a asp-controller="Complaints" asp-action="Index" class="btn btn-outline-light btn-lg">My Complaints</a>
+        }
     }
     else
     {
-        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-light btn-lg me-2">Get Started</a>
+        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-light btn-lg me-2">Get Started</a>
         <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-light btn-lg">Login</a>
     }
 </div>

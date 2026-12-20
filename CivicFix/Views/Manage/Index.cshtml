@@ -32,7 +32,14 @@
                           })">@c.Status</span>
                 </td>
                 <td>@c.CreatedAt.ToString("dd MMM yyyy")</td>
-                <td><a asp-action="Update" asp-route-id="@c.Id">Update</a></td>
+                <td>
+                    <a asp-action="Update" asp-route-id="@c.Id" class="btn-action btn-edit">&#9998; Update</a>
+                    @if (c.Latitude != null && c.Longitude != null)
+                    {
+                        <a target="_blank" class="btn-action btn-map"
+                           href="https://www.google.com/maps?q=@c.Latitude.Value.ToString(System.Globalization.CultureInfo.InvariantCulture),@c.Longitude.Value.ToString(System.Globalization.CultureInfo.InvariantCulture)">&#128205; Map</a>
+                    }
+                </td>
             </tr>
         }
     </table>

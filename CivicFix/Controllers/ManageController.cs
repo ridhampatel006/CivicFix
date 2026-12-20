@@ -3,6 +3,7 @@ using CivicFix.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 
 namespace CivicFix.Controllers;
@@ -22,6 +23,13 @@ public class ManageController : Controller
     public async Task<IActionResult> Index(ComplaintStatus? status)
     {
         var query = _context.Complaints.Include(c => c.Category).AsQueryable();
+
+        if (User.IsInRole("Officer") && !User.IsInRole("Admin"))
+        {
+            var myId = _userManager.GetUserId(User);
+            query = query.Where(c => c.AssignedOfficerId == myId);
+        }
+
         if (status.HasValue)
             query = query.Where(c => c.Status == status.Value);
 
@@ -34,18 +42,24 @@ public class ManageController : Controller
             .Include(c => c.Category)
             .FirstOrDefaultAsync(c => c.Id == id);
         if (complaint == null) return NotFound();
+
+        var officers = await _userManager.GetUsersInRoleAsync("Officer");
+        ViewBag.Officers = new SelectList(officers, "Id", "Email", complaint.AssignedOfficerId);
         return View(complaint);
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Update(int id, ComplaintStatus status, string? remark)
+    public async Task<IActionResult> Update(int id, ComplaintStatus status, string? remark, string? officerId)
     {
         var complaint = await _context.Complaints.FindAsync(id);
         if (complaint == null) return NotFound();
 
         complaint.Status = status;
-        if (status == ComplaintStatus.Assigned)
+
+        if (User.IsInRole("Admin") && !string.IsNullOrEmpty(officerId))
+            complaint.AssignedOfficerId = officerId;
+        else if (status == ComplaintStatus.Assigned && string.IsNullOrEmpty(complaint.AssignedOfficerId))
             complaint.AssignedOfficerId = _userManager.GetUserId(User);
 
         _context.ComplaintUpdates.Add(new ComplaintUpdate

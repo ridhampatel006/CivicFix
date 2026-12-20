@@ -15,6 +15,16 @@
 <form asp-action="Update" method="post">
     <input type="hidden" name="id" value="@Model.Id" />
 
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="mb-3">
+            <label class="form-label">Assign to Officer</label>
+            <select name="officerId" class="form-select" asp-items="ViewBag.Officers">
+                <option value="">-- Select Officer --</option>
+            </select>
+        </div>
+    }
+
     <div class="mb-3">
         <label class="form-label">New Status</label>
         <select name="status" class="form-select"

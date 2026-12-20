@@ -45,6 +45,12 @@ public class ManageController : Controller
 
         var officers = await _userManager.GetUsersInRoleAsync("Officer");
         ViewBag.Officers = new SelectList(officers, "Id", "Email", complaint.AssignedOfficerId);
+       
+        ViewBag.Updates = await _context.ComplaintUpdates
+          .Where(u => u.ComplaintId == id)
+          .OrderByDescending(u => u.UpdatedAt)
+          .ToListAsync();
+       
         return View(complaint);
     }
 

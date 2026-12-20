@@ -1,31 +1,140 @@
+:root {
+    --brand: #4f46e5;
+    --brand-dark: #4338ca;
+    --bg: #f4f6fb;
+}
+
 html {
-  font-size: 14px;
+    font-size: 15px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    font-family: 'Inter',sans-serif;
+    background: var(--bg);
+    color: #1f2937;
+    margin-bottom: 60px;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+h2, h4 {
+    font-weight: 700;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+.app-navbar {
+    background: linear-gradient(90deg,#1e1b4b,#4f46e5);
+    box-shadow: 0 2px 12px rgba(0,0,0,.15);
+}
+
+    .app-navbar .nav-link, .app-navbar .navbar-brand {
+        color: #fff !important;
+        font-weight: 500;
+    }
+
+        .app-navbar .nav-link:hover {
+            opacity: .8;
+        }
+
+.hero {
+    background: linear-gradient(135deg,#4f46e5,#7c3aed);
+    border-radius: 20px;
+    color: #fff;
+}
+
+    .hero p {
+        color: #e0e7ff !important;
+    }
+
+.card {
+    border: 0;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.06);
+    transition: transform .2s;
+}
+
+    .card:hover {
+        transform: translateY(-3px);
+    }
+
+.table {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.05);
+}
+
+    .table th {
+        background: #eef0fb;
+        color: #374151;
+        border: 0;
+        padding: .9rem;
+    }
+
+    .table td {
+        padding: .9rem;
+        vertical-align: middle;
+    }
+
+.btn {
+    border-radius: 10px;
+    font-weight: 500;
+    padding: .5rem 1.1rem;
+}
+
+.btn-primary {
+    background: var(--brand);
+    border-color: var(--brand);
+}
+
+    .btn-primary:hover {
+        background: var(--brand-dark);
+        border-color: var(--brand-dark);
+    }
+
+.form-control, .form-select {
+    border-radius: 10px;
+    padding: .65rem .85rem;
+}
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--brand);
+        box-shadow: 0 0 0 .2rem rgba(79,70,229,.15);
+    }
+
+.badge {
+    padding: .5em .8em;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.list-group-item {
+    border: 0;
+    border-left: 4px solid var(--brand);
+    margin-bottom: 6px;
+    border-radius: 8px !important;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+
+main form {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 14px rgba(0,0,0,.05);
+}
+
+.leaflet-container {
+    border-radius: 12px;
+}
+
+.footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    white-space: nowrap;
+    line-height: 60px;
 }

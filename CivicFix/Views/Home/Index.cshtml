@@ -1,8 +1,40 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "CivicFix";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="text-center py-5 hero mb-4">
+    <h1 class="display-4 fw-bold">CivicFix</h1>
+    <p class="lead text-muted">Report civic issues in your area and track their resolution in real time.</p>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-controller="Complaints" asp-action="Create" class="btn btn-light btn-lg me-2">Report an Issue</a>
+        <a asp-controller="Complaints" asp-action="Index" class="btn btn-outline-light btn-lg">My Complaints</a>
+    }
+    else
+    {
+        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-outline-light btn-lg me-2">Get Started</a>
+        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-light btn-lg">Login</a>
+    }
+</div>
+
+<div class="row text-center mb-5">
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm p-4">
+            <h4>1. Report</h4>
+            <p class="text-muted mb-0">Submit a complaint with a photo and map location.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm p-4">
+            <h4>2. Assign</h4>
+            <p class="text-muted mb-0">Admin assigns the complaint to the right officer.</p>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card h-100 shadow-sm p-4">
+            <h4>3. Track</h4>
+            <p class="text-muted mb-0">Follow every update from Pending to Resolved.</p>
+        </div>
+    </div>
 </div>

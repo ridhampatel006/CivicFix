@@ -22,7 +22,15 @@
                 <td>@c.Id</td>
                 <td>@c.Title</td>
                 <td>@c.Category?.Name</td>
-                <td>@c.Status</td>
+                <td>
+                    <span class="badge @(c.Status switch
+                          {
+                              CivicFix.Models.ComplaintStatus.Pending => "bg-warning text-dark",
+                              CivicFix.Models.ComplaintStatus.Assigned => "bg-primary",
+                              CivicFix.Models.ComplaintStatus.InProgress => "bg-info text-dark",
+                              _ => "bg-success"
+                          })">@c.Status</span>
+                </td>
                 <td>@c.CreatedAt.ToString("dd MMM yyyy")</td>
                 <td><a asp-action="Update" asp-route-id="@c.Id">Update</a></td>
             </tr>

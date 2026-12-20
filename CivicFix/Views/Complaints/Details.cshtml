@@ -25,4 +25,22 @@
         </li>
     }
 </ul>
+@if (Model.Latitude != null && Model.Longitude != null)
+{
+    <h4>Location</h4>
+    <div id="map" style="height:250px;" class="mb-3"></div>
+}
+
+@section Scripts {
+    @if (Model.Latitude != null && Model.Longitude != null)
+    {
+        <script>
+            var lat = @Model.Latitude.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            var lng = @Model.Longitude.Value.ToString(System.Globalization.CultureInfo.InvariantCulture);
+            var map = L.map('map').setView([lat, lng], 16);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+            L.marker([lat, lng]).addTo(map);
+        </script>
+    }
+}
 <a asp-action="Index" class="btn btn-secondary">Back</a>

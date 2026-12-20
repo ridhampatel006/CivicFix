@@ -45,6 +45,14 @@ public static class SeedData
             if (res.Succeeded)
                 await userManager.AddToRoleAsync(officer, "Officer");
         }
+
+        foreach (var u in userManager.Users.ToList())
+        {
+            var roles = await userManager.GetRolesAsync(u);
+            if (roles.Count == 0)
+                await userManager.AddToRoleAsync(u, "Citizen");
+        }
+
         if (!await db.Departments.AnyAsync())
         {
             var roads = new Department { Name = "Roads" };
